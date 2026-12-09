@@ -55,6 +55,7 @@ Where:
 - $\bar{A}_{\text{cross}}$: Mean inter-dataset AUC over the remaining three unseen cross-test datasets.
 - $\sigma_{\text{cross}}$: Sample standard deviation (`ddof=1`) of inter-dataset AUC over the three unseen cross-test datasets.
 - $A_{\text{internal}}$: Intra-dataset AUC on the testing split of the same dataset used for training.
+- **Domain assumption:** Evaluated under practical detection regimes where $0.5 \le \bar{A}_{\text{cross}} \le A_{\text{internal}} \le 1$, ensuring $\bar{A}_{\text{cross}} / A_{\text{internal}} \le 1$ and $\text{DGS} \in [0, 1]$ (reported as `%`).
 
 ---
 
@@ -62,29 +63,29 @@ Where:
 
 Each model configuration was trained and evaluated across three independent runs using random seeds **42, 36, and 75** (controlling weight initialization, balanced 1:1 batch sampling, and data augmentation). Results are reported in percentage (`%`) as $\text{mean} \pm \text{standard deviation}$:
 
-### Summary of $\text{DGS}_\text{AUC}$ (%) Across All Models
+### Summary of $\text{DGS}_{\text{AUC}}$ (%) Across All Models
 
-| Training Dataset | $M_{CNN-F}$ (Table III) | $M_{CNN-T}$ (Table IV) | $M_{CL-F}$ (Table V) | $M_{CL-T}$ (Table VI) |
+| Training Dataset | $M_{\text{CNN-F}}$ (Table III) | $M_{\text{CNN-T}}$ (Table IV) | $M_{\text{CL-F}}$ (Table V) | $M_{\text{CL-T}}$ (Table VI) |
 | :--- | :---: | :---: | :---: | :---: |
 | **DFDC** | 40.74 | 43.08 | 33.43 | **46.24** |
-| **CELEB_DF** | 40.50 | 37.39 | 41.57 | 41.12 |
+| **Celeb-DF** | 40.50 | 37.39 | 41.57 | 41.12 |
 | **FF++** | **47.75** | **48.78** | **47.01** | 44.35 |
 
-### Detailed Results for $M_{CL-T}$ (Table VI, Unit: %)
+### Detailed Results for $M_{\text{CL-T}}$ (Table VI, Unit: %)
 
-| Training Set | Testing Set | AUC (%) | ACC (%) | F1-Score (%) | Recall Real (%) | Recall Fake (%) | EER (%) | $\text{DGS}_\text{AUC}$ |
+| Training Set | Testing Set | AUC (%) | ACC (%) | F1-Score (%) | Recall Real (%) | Recall Fake (%) | EER (%) | $\text{DGS}_{\text{AUC}}$ |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **DFDC** | DFDC (Intra) | $99.48 \pm 0.11$ | $95.94 \pm 0.61$ | $96.92 \pm 0.46$ | $96.43 \pm 1.43$ | $95.70 \pm 0.30$ | $3.97 \pm 0.60$ | **46.24** |
-| | CELEB_DF | $78.77 \pm 1.31$ | $81.93 \pm 2.97$ | $89.12 \pm 1.97$ | $49.24 \pm 1.74$ | $88.06 \pm 3.41$ | $29.53 \pm 2.99$ | |
+| | Celeb-DF | $78.77 \pm 1.31$ | $81.93 \pm 2.97$ | $89.12 \pm 1.97$ | $49.24 \pm 1.74$ | $88.06 \pm 3.41$ | $29.53 \pm 2.99$ | |
 | | FF++ | $61.97 \pm 0.26$ | $69.83 \pm 1.50$ | $80.79 \pm 1.32$ | $38.00 \pm 4.58$ | $76.20 \pm 2.71$ | $40.00 \pm 1.00$ | |
 | | Wild | $71.91 \pm 1.26$ | $59.40 \pm 0.54$ | $66.22 \pm 0.81$ | $35.86 \pm 2.36$ | $87.76 \pm 2.79$ | $32.82 \pm 1.30$ | |
-| **CELEB_DF** | CELEB_DF (Intra) | $96.69 \pm 0.42$ | $91.68 \pm 0.10$ | $94.89 \pm 0.06$ | $91.67 \pm 1.31$ | $91.68 \pm 0.22$ | $8.41 \pm 0.41$ | **41.12** |
+| **Celeb-DF** | Celeb-DF (Intra) | $96.69 \pm 0.42$ | $91.68 \pm 0.10$ | $94.89 \pm 0.06$ | $91.67 \pm 1.31$ | $91.68 \pm 0.22$ | $8.41 \pm 0.41$ | **41.12** |
 | | DFDC | $62.53 \pm 0.60$ | $39.73 \pm 1.63$ | $19.36 \pm 4.49$ | $97.36 \pm 0.83$ | $10.91 \pm 2.86$ | $41.80 \pm 1.50$ | |
 | | FF++ | $65.13 \pm 0.49$ | $22.56 \pm 1.51$ | $13.27 \pm 3.14$ | $99.67 \pm 0.58$ | $7.13 \pm 1.80$ | $38.75 \pm 0.31$ | |
 | | Wild | $62.86 \pm 1.08$ | $59.21 \pm 1.02$ | $35.87 \pm 7.41$ | $87.10 \pm 4.57$ | $25.62 \pm 7.25$ | $42.01 \pm 1.03$ | |
 | **FF++** | FF++ (Intra) | $91.38 \pm 1.18$ | $83.55 \pm 2.18$ | $89.44 \pm 1.56$ | $83.00 \pm 1.73$ | $83.67 \pm 2.86$ | $16.47 \pm 0.92$ | **44.35** |
 | | DFDC | $59.63 \pm 2.09$ | $51.41 \pm 5.00$ | $54.25 \pm 7.74$ | $66.66 \pm 2.48$ | $43.79 \pm 8.74$ | $43.78 \pm 2.98$ | |
-| | CELEB_DF | $74.88 \pm 3.44$ | $59.30 \pm 2.85$ | $69.30 \pm 2.78$ | $84.09 \pm 3.01$ | $54.65 \pm 3.26$ | $32.58 \pm 4.30$ | |
+| | Celeb-DF | $74.88 \pm 3.44$ | $59.30 \pm 2.85$ | $69.30 \pm 2.78$ | $84.09 \pm 3.01$ | $54.65 \pm 3.26$ | $32.58 \pm 4.30$ | |
 | | Wild | $64.39 \pm 0.76$ | $56.56 \pm 0.37$ | $60.46 \pm 0.72$ | $42.71 \pm 2.54$ | $73.24 \pm 2.51$ | $38.94 \pm 1.18$ | |
 
 ---
